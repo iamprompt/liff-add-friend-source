@@ -9,6 +9,7 @@ import {
 import type { ReactNode } from 'react'
 import appCss from '../styles/app.css?url'
 import { getConfig } from '../lib/server/config'
+import { LiffProvider } from '../components/LiffProvider'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -27,7 +28,9 @@ function RootComponent() {
   const { liffId, redirectUrl } = Route.useLoaderData()
   return (
     <RootDocument>
-      <Outlet />
+      <LiffProvider liffId={liffId} redirectUrl={redirectUrl}>
+        <Outlet />
+      </LiffProvider>
     </RootDocument>
   )
 }
