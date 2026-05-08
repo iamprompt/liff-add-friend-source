@@ -46,7 +46,7 @@ describe('useLiff', () => {
     })
   })
 
-  it('transitions to checking when logged in', async () => {
+  it('transitions to redirecting when logged in and already a friend', async () => {
     mockLiff.isLoggedIn.mockReturnValue(true)
     mockLiff.getFriendship.mockResolvedValue({ friendFlag: true })
 
@@ -137,5 +137,18 @@ describe('useLiff', () => {
 
     expect(resetLiff).toHaveBeenCalledTimes(1)
     await waitFor(() => expect(result.current.status).toBe('redirecting'))
+  })
+
+  it('transitions to error state when requestFriendship throws', async () => {
+    mockLiff.isLoggedIn.mockReturnValue(true)
+    mockLiff.getFriendship.mockResolvedValue({ friendFlag: false })
+    mockLiff.requestFriendship.mockRejectedValue(new Error('Friendship request failed'))
+
+    const { result } = renderHook(() => useLiff(LIFF_ID, REDIRECT_URL))
+
+    await waitFor(() => {
+      expect(result.current.status).toBe('error')
+      expect(result.current.error?.message).toBe('Friendship request failed')
+    })
   })
 })

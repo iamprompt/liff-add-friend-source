@@ -54,6 +54,7 @@ export function useLiff(liffId: string, redirectUrl: string) {
 
           dispatch({ type: 'REQUESTING' })
           await liff.requestFriendship()
+          if (cancelled) return
         }
       } catch (err) {
         if (!cancelled) {
