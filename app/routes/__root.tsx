@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import appCss from '../styles/app.css?url'
+import { getConfig } from '../lib/server/config'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -18,10 +19,12 @@ export const Route = createRootRoute({
       { title: 'LINE Add Friend' },
     ],
   }),
+  loader: async () => await getConfig(),
   component: RootComponent,
 })
 
 function RootComponent() {
+  const { liffId, redirectUrl } = Route.useLoaderData()
   return (
     <RootDocument>
       <Outlet />
